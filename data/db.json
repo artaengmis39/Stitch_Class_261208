@@ -1,0 +1,35 @@
+{
+  "users": {
+    "user-demo-seoyeon": {
+      "id": "user-demo-seoyeon",
+      "name": "김서연",
+      "email": "seoyeon.kim@example.kr",
+      "passwordHash": "e68bcae6c744dc8af5d8aad28f963810523da81c7432017889b05dffa23f0a7263af8678df093eb966cc36125eecdda40797af4d6f9a163ccef6360c04440432",
+      "passwordSalt": "be17fe210a361e1bee9ff20818573fd8",
+      "createdAt": "2026-12-08T01:07:22.747Z"
+    }
+  },
+  "sessions": {},
+  "chats": {
+    "user-demo-seoyeon": [
+      {
+        "id": "msg-welcome",
+        "role": "assistant",
+        "timestamp": "20:10",
+        "content": "현재 준비 중인 시험이나 학습 목표, 그리고 하루에 확보할 수 있는 공부 시간을 알려주세요. 상황에 맞춘 현실적인 학습 계획을 함께 세워드릴게요."
+      },
+      {
+        "id": "msg-sample-user",
+        "role": "user",
+        "timestamp": "20:12",
+        "content": "다음 달 정보처리기사 필기 시험을 준비 중인데, 대학 수업이랑 병행하려니 자꾸 계획이 밀려요. 하루 2시간 기준으로 어떻게 나누면 좋을까요?"
+      },
+      {
+        "id": "msg-sample-assistant",
+        "role": "assistant",
+        "timestamp": "20:12",
+        "content": "학업과 자격증을 함께 준비할 때는 **평일 2시간을 70분 + 50분**으로 쪼개는 방법이 가장 안정적입니다.\n\n- **앞 70분 (새 개념 + 기출 1회독):** 집중력이 가장 높은 시간에 핵심 과목 1단원을 봅니다.\n- **뒤 50분 (오답 복습):** 전날 틀린 문제만 빠르게 다시 풀고 마무리합니다.\n- **주말 보충 블록:** 평일에 하루 밀리더라도 토요일 오전 2시간을 비워두면 계획이 무너지지 않습니다.\n\n원하신다면 이번 주 월~일요일 7일 치 세부 진도표로 바로 정리해 드릴까요?"
+      }
+    ]
+  }
+}

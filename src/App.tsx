@@ -1,0 +1,124 @@
+import { onAuthStateChanged } from 'firebase/auth';
+import { useEffect, useState } from 'react';
+import { AccountManagementPage } from './components/AccountManagementPage';
+import { ChatbotPage } from './components/ChatbotPage';
+import { LandingPage } from './components/LandingPage';
+import { LoginPage } from './components/LoginPage';
+import { SignUpPage } from './components/SignUpPage';
+import { auth } from './lib/firebase';
+import { ensureUserProfile, signOutFirebase } from './lib/firebaseAuth';
+import type { UserProfile, ViewName } from './types';
+
+function resolveInitialView(): ViewName {
+  if (typeof window === 'undefined') return 'landing';
+  const hash = window.location.hash.replace(/^#/, '');
+  if (
+    hash === 'landing' ||
+    hash === 'login' ||
+    hash === 'signup' ||
+    hash === 'chatbot' ||
+    hash === 'account'
+  ) {
+    return hash;
+  }
+  return 'landing';
+}
+
+export default function App() {
+  const [view, setView] = useState<ViewName>(resolveInitialView);
+  const [authReady, setAuthReady] = useState(false);
+  const [user, setUser] = useState<UserProfile | null>(null);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      if (!firebaseUser) {
+        setUser(null);
+        setAuthReady(true);
+        return;
+      }
+
+      try {
+        const profile = await ensureUserProfile(firebaseUser);
+        setUser(profile);
+      } catch (err) {
+        console.error('Failed to hydrate user profile:', err);
+        setUser({
+          id: firebaseUser.uid,
+          name: firebaseUser.displayName || '학습자',
+          email: firebaseUser.email || '',
+          provider: firebaseUser.providerData.some((p) => p.providerId === 'google.com')
+            ? 'google.com'
+            : 'password',
+        });
+      } finally {
+        setAuthReady(true);
+      }
+    });
+
+    return unsubscribe;
+  }, []);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setView(resolveInitialView());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const navigate = (nextView: ViewName) => {
+    setView(nextView);
+    window.location.hash = nextView;
+    window.scrollTo({ top: 0 });
+  };
+
+  const handleAuthSuccess = (authenticatedUser: UserProfile) => {
+    setUser(authenticatedUser);
+    setAuthReady(true);
+    navigate('chatbot');
+  };
+
+  const handleLogout = async () => {
+    await signOutFirebase();
+    setUser(null);
+    navigate('landing');
+  };
+
+  const handleAccountDeleted = () => {
+    setUser(null);
+    navigate('landing');
+  };
+
+  if (view === 'login') {
+    return <LoginPage onNavigate={navigate} onLoginSuccess={handleAuthSuccess} />;
+  }
+
+  if (view === 'signup') {
+    return <SignUpPage onNavigate={navigate} onAuthSuccess={handleAuthSuccess} />;
+  }
+
+  if (view === 'chatbot') {
+    return (
+      <ChatbotPage
+        authReady={authReady}
+        user={user}
+        onNavigate={navigate}
+        onLogout={handleLogout}
+      />
+    );
+  }
+
+  if (view === 'account') {
+    return (
+      <AccountManagementPage
+        user={user}
+        onNavigate={navigate}
+        onUserUpdated={setUser}
+        onAccountDeleted={handleAccountDeleted}
+        onLogout={handleLogout}
+      />
+    );
+  }
+
+  return <LandingPage user={user} onNavigate={navigate} />;
+}

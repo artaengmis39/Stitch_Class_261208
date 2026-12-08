@@ -1,0 +1,659 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>배움터 톡 — 모두를 위한 학습 상담 챗봇</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="775112d022654c43===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#D97724',
+        'warm-paper': '#FAF8F5',
+        'light-primary': '#004635',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1F5E4B',
+        'light-on-primary-container': '#97D5BD',
+        'light-secondary': '#954A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD933F',
+        'light-on-secondary-container': '#693300',
+        'light-tertiary': '#622D29',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F5',
+        'light-on-background': '#191C1B',
+        'light-surface': '#FAF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F1',
+        'light-surface-container': '#ECEEEB',
+        'light-surface-container-high': '#E7E9E5',
+        'light-surface-container-highest': '#E1E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DBE5DF',
+        'light-on-surface-variant': '#404944',
+        'light-outline': '#707974',
+        'light-outline-variant': '#BFC9C3',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#EFF1EE',
+        'dark-primary': '#95D3BB',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1F5E4B',
+        'dark-on-primary-container': '#97D5BD',
+        'dark-secondary': '#FFB785',
+        'dark-on-secondary': '#502500',
+        'dark-secondary-container': '#B65C01',
+        'dark-on-secondary-container': '#FFFBFF',
+        'dark-tertiary': '#FFB3AC',
+        'dark-on-tertiary': '#53211D',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111412',
+        'dark-on-background': '#E1E3E0',
+        'dark-surface': '#111412',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#272B29',
+        'dark-surface-container-highest': '#323534',
+        'dark-on-surface': '#E1E3E0',
+        'dark-surface-variant': '#404944',
+        'dark-on-surface-variant': '#BFC9C3',
+        'dark-outline': '#89938E',
+        'dark-outline-variant': '#404944',
+        'dark-inverse-surface': '#E1E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '14px',
+        'xl': '16px',
+        '2xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans KR"', 'sans-serif'],
+        'headline': ['"Noto Sans KR"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="view-landing" class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="w-full border-b border-light-outline-variant/60 bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="LandingPage.html" class="flex items-center gap-gutter-sm text-light-on-surface hover:opacity-85 transition-opacity duration-state-change">
+          <span class="w-9 h-9 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">배움터 톡</span>
+        </a>
+
+        <nav class="flex items-center gap-gutter-sm" aria-label="계정 메뉴">
+          <a href="../login-page/LoginPage.html" onclick="return navigateTo(&#39;login&#39;, event)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-lg bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">로그인</span>
+          </a>
+          <a href="../sign-up-page/SignUpPage.html" onclick="return navigateTo(&#39;signup&#39;, event)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-lg">회원가입</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <!-- Asymmetric 7:5 Hero -->
+      <section class="max-w-6xl mx-auto px-page-margin py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+          <div class="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span>
+              <span>학생 · 대학생 · 직장인 모두를 위한 1:1 학습 상담</span>
+            </span>
+
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              혼자 고민하던 공부 방향,<br>대화로 차근히 풀어보세요
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              배움터 톡은 시험 대비부터 자격증, 직무 공부까지 학습 고민을 편하게 털어놓을 수 있는 학습 상담 챗봇입니다. 지금의 목표와 하루 공부 시간을 알려주시면 맞춤형 학습 루틴을 함께 설계해 드립니다.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="../chatbot-input/ChatbotInput.html" onclick="return navigateTo(&#39;chatbot&#39;, event)" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shadow-sm">
+                <span data-design-text-token="label-lg">상담 시작하기</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="../login-page/LoginPage.html" onclick="return navigateTo(&#39;login&#39;, event)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-3 rounded-lg text-light-primary font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">기존 계정으로 이어하기</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-2xl p-gutter-md shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBjHfG88E1y5M40fylSEoNJcNElLHMZoloskglaAPZdmjb-Y5bc1vrFJTuNpusqNXSSEY2MHxGNh9jSxM0MR6vk7yrEgTHkrCSoFznDK56bzr_kz_zGerWTSxnT52YV2W9DZJDIhwTw99entU_Ssyb-ohq_CVPT5t5ek8IkcA9edrVXloXLZL8IZqs67ebw4FVrVJctyYOl3JYqdbLACuEWUmMOLZ4RyVrHrAaIkjQlVDjE9mgt6NjIDg" alt="따뜻한 햇살 아래 노트와 머그컵이 놓인 학습 책상 일러스트" class="w-full h-auto aspect-[4/3] object-cover rounded-xl" data-stitch-original-src="288c49ae2f27a7c8===../../images/hero_study_mentor.jpg">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Learner Use-Case Strips -->
+      <section class="max-w-6xl mx-auto px-page-margin pb-section">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-lg bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+              </span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">중고등 · 수험생</h2>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              내신과 모의고사 취약 과목 우선순위를 정하고, 과목별 복습 주기를 현실적으로 조율해 드립니다.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-lg bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_calendar</span>
+              </span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">대학생 · 취업준비생</h2>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              전공 과제와 어학·자격증 시험을 병행할 때 지치지 않도록 주간 시간표를 균형 있게 나눠드립니다.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-sm">
+              <span class="w-10 h-10 rounded-lg bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_stories</span>
+              </span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">직장인 · 성인 학습자</h2>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-balance">
+              퇴근 후 60~90분의 짧은 자투리 시간에도 꾸준히 이어갈 수 있는 직무·자격증 학습 습관을 함께 만듭니다.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-light-outline-variant/60 bg-light-surface-container-low">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">배움터 톡</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">모두를 위한 학습 상담 웹 서비스</span>
+        </div>
+        <div class="flex items-center gap-gutter-md">
+          <a href="../chatbot-input/ChatbotInput.html" onclick="return navigateTo(&#39;chatbot&#39;, event)" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">상담 시작하기</a>
+          <a href="../login-page/LoginPage.html" onclick="return navigateTo(&#39;login&#39;, event)" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">로그인</a>
+          <a href="../sign-up-page/SignUpPage.html" onclick="return navigateTo(&#39;signup&#39;, event)" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-primary">회원가입</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Embedded Chatbot View (Interactive Prototype Target) -->
+  <div id="view-chatbot" class="hidden min-h-screen flex-col">
+    <header class="w-full border-b border-light-outline-variant/60 bg-light-surface-container-lowest sticky top-0 z-20">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="LandingPage.html" onclick="return navigateTo(&#39;landing&#39;, event)" class="flex items-center gap-gutter-sm text-light-on-surface hover:opacity-85 transition-opacity duration-state-change">
+          <span class="w-9 h-9 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">배움터 톡</span>
+        </a>
+
+        <nav class="flex items-center gap-gutter-sm" aria-label="서비스 메뉴">
+          <button type="button" onclick="return navigateTo(&#39;landing&#39;, event)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">메인으로</span>
+          </button>
+          <a href="../chatbot-input/ChatbotInput.html" aria-current="page" onclick="return false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-lg bg-light-surface-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">학습 상담</span>
+          </a>
+          <a href="../account-management/AccountManagement.html" onclick="return navigateTo(&#39;account&#39;, event)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-lg">계정 관리</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 flex flex-col max-w-3xl w-full mx-auto px-page-margin py-gutter-lg gap-gutter-lg">
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsjN6jLlvzMDSThbgtYSd3Qm3Culx_vC0mWAMMVr6Mxb5-KX8BOK96OsOQ8Jl__ay0xD7jUTE2zJJH5cqcedorMcZB7qLWxLdbWciD5kxjInI4SN0h96vqDNFYrItcNktOrWi23FLWnzgFkjp5Dh1L3mImGYFNao62JG3X6g4o66HWifmVc1AJaeoSJpRE-f6OezFeI4sRHck-2LnzwXI3lDEyWLF_IIchOQ_RFZ1-yg" alt="배움터 톡 상담 멘토 아바타" class="w-12 h-12 rounded-full object-cover border border-light-outline-variant/60 shrink-0" data-stitch-original-src="390c397cf71dbffb===../../images/bot_avatar.jpg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">안녕하세요! 오늘 어떤 공부 고민이 있으신가요?</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">목표 시험, 공부 시간 배분, 집중력 유지 방법 등 편하게 질문해 보세요.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" onclick="fillPrompt(&#39;자격증 시험까지 4주 남았는데 주간 학습 루틴을 짜고 싶어요.&#39;)" class="px-3.5 py-2 rounded-full bg-light-surface-container-low hover:bg-light-surface-variant text-light-on-surface border border-light-outline-variant/70 font-label text-label-md transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md">4주 자격증 루틴 짜기</span>
+          </button>
+          <button type="button" onclick="fillPrompt(&#39;전공 시험과 영어 공부를 하루에 어떻게 병행하면 좋을까요?&#39;)" class="px-3.5 py-2 rounded-full bg-light-surface-container-low hover:bg-light-surface-variant text-light-on-surface border border-light-outline-variant/70 font-label text-label-md transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md">전공·어학 병행 시간표</span>
+          </button>
+          <button type="button" onclick="fillPrompt(&#39;퇴근 후 1시간 반만 공부해도 효과가 있을까요?&#39;)" class="px-3.5 py-2 rounded-full bg-light-surface-container-low hover:bg-light-surface-variant text-light-on-surface border border-light-outline-variant/70 font-label text-label-md transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md">퇴근 후 90분 공부법</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="chat-messages" aria-label="대화 내역" class="flex-1 flex flex-col gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm max-w-2xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsjN6jLlvzMDSThbgtYSd3Qm3Culx_vC0mWAMMVr6Mxb5-KX8BOK96OsOQ8Jl__ay0xD7jUTE2zJJH5cqcedorMcZB7qLWxLdbWciD5kxjInI4SN0h96vqDNFYrItcNktOrWi23FLWnzgFkjp5Dh1L3mImGYFNao62JG3X6g4o66HWifmVc1AJaeoSJpRE-f6OezFeI4sRHck-2LnzwXI3lDEyWLF_IIchOQ_RFZ1-yg" alt class="w-9 h-9 rounded-full object-cover border border-light-outline-variant/60 shrink-0 mt-1" data-stitch-original-src="390c397cf71dbffb===../../images/bot_avatar.jpg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">배움터 멘토</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">20:10</span>
+            </div>
+            <div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl rounded-tl-sm px-gutter-md py-3.5 shadow-sm">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                현재 준비 중인 시험이나 학습 목표, 그리고 하루에 확보할 수 있는 공부 시간을 알려주세요. 상황에 맞춘 현실적인 학습 계획을 함께 세워드릴게요.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sticky bottom-0 pt-gutter-sm pb-gutter-xs bg-light-surface">
+        <form id="chat-form" onsubmit="handleSend(event)" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-sm shadow-sm flex items-center gap-gutter-sm">
+          <label for="chat-input" class="sr-only">학습 상담 질문 입력</label>
+          <input id="chat-input" type="text" placeholder="공부 방법, 시간표, 시험 대비 고민을 입력해 주세요..." class="flex-1 px-gutter-md py-2.5 bg-transparent border-0 text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/60 focus:ring-0 focus:outline-none">
+          <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer shrink-0">
+            <span data-design-text-token="label-lg">전송</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+          </button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Embedded Login View -->
+  <div id="view-login" class="hidden min-h-screen flex-col items-center justify-center px-page-margin py-section">
+    <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+      <div class="flex flex-col items-center gap-gutter-sm text-center">
+        <a href="LandingPage.html" onclick="return navigateTo(&#39;landing&#39;, event)" class="flex items-center gap-gutter-sm text-light-on-surface hover:opacity-85 transition-opacity duration-state-change">
+          <span class="w-10 h-10 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">배움터 톡</span>
+        </a>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">로그인하고 나만의 학습 상담을 이어가세요</p>
+      </div>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">로그인</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">가입하신 이메일 아이디와 비밀번호를 입력해 주세요.</p>
+        </header>
+
+        <form onsubmit="return navigateTo(&#39;chatbot&#39;, event)" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">이메일 아이디</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
+              <input type="email" required placeholder="learner@example.kr" inputmode="email" class="w-full pl-11 pr-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/60 transition-colors duration-state-change focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">비밀번호</span>
+            <input type="password" required placeholder="비밀번호 입력" class="w-full px-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/60 transition-colors duration-state-change focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <button type="submit" class="w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer">
+            <span data-design-text-token="label-lg">로그인</span>
+          </button>
+        </form>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant/60 flex items-center justify-between gap-gutter-xs">
+          <button type="button" onclick="return navigateTo(&#39;landing&#39;, event)" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">메인으로</button>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">계정이 없으신가요?</span>
+            <a href="../sign-up-page/SignUpPage.html" onclick="return navigateTo(&#39;signup&#39;, event)" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">회원가입</a>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <!-- Embedded Sign Up View -->
+  <div id="view-signup" class="hidden min-h-screen flex-col items-center justify-center px-page-margin py-section">
+    <div class="w-full max-w-md flex flex-col gap-gutter-lg">
+      <div class="flex flex-col items-center gap-gutter-sm text-center">
+        <a href="LandingPage.html" onclick="return navigateTo(&#39;landing&#39;, event)" class="flex items-center gap-gutter-sm text-light-on-surface hover:opacity-85 transition-opacity duration-state-change">
+          <span class="w-10 h-10 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">배움터 톡</span>
+        </a>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">간단한 정보만 입력하면 바로 학습 상담을 시작할 수 있어요</p>
+      </div>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">회원가입</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">사용하실 이메일 아이디와 비밀번호를 설정해 주세요.</p>
+        </header>
+
+        <form onsubmit="return navigateTo(&#39;login&#39;, event)" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">이름 (닉네임)</span>
+            <input type="text" required placeholder="김서연" class="w-full px-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/60 transition-colors duration-state-change focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">이메일 아이디</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
+              <input type="email" required placeholder="learner@example.kr" inputmode="email" class="w-full pl-11 pr-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/60 transition-colors duration-state-change focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">비밀번호</span>
+            <input type="password" required placeholder="8자 이상 입력" class="w-full px-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/60 transition-colors duration-state-change focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">비밀번호 확인</span>
+            <input type="password" required placeholder="비밀번호를 한 번 더 입력" class="w-full px-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/60 transition-colors duration-state-change focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <button type="submit" class="w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer">
+            <span data-design-text-token="label-lg">회원가입</span>
+          </button>
+        </form>
+
+        <footer class="pt-gutter-md border-t border-light-outline-variant/60 flex items-center justify-between gap-gutter-xs">
+          <button type="button" onclick="return navigateTo(&#39;landing&#39;, event)" class="font-label text-label-md text-light-on-surface-variant hover:text-light-on-surface cursor-pointer">메인으로</button>
+          <div class="flex items-center gap-gutter-xs">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">이미 계정이 있으신가요?</span>
+            <a href="../login-page/LoginPage.html" onclick="return navigateTo(&#39;login&#39;, event)" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">로그인</a>
+          </div>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <!-- Embedded Account Management View -->
+  <div id="view-account" class="hidden min-h-screen flex-col">
+    <header class="w-full border-b border-light-outline-variant/60 bg-light-surface-container-lowest sticky top-0 z-20">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="LandingPage.html" onclick="return navigateTo(&#39;landing&#39;, event)" class="flex items-center gap-gutter-sm text-light-on-surface hover:opacity-85 transition-opacity duration-state-change">
+          <span class="w-9 h-9 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">배움터 톡</span>
+        </a>
+
+        <nav class="flex items-center gap-gutter-sm" aria-label="서비스 메뉴">
+          <a href="../chatbot-input/ChatbotInput.html" onclick="return navigateTo(&#39;chatbot&#39;, event)" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">학습 상담</span>
+          </a>
+          <a href="../account-management/AccountManagement.html" onclick="return false" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-lg bg-light-surface-variant text-light-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">manage_accounts</span>
+            <span data-design-text-token="label-lg">계정 관리</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-2xl w-full mx-auto px-page-margin py-section flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">계정 관리</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">회원가입 시 등록한 계정 정보를 확인·수정하거나 계정을 삭제할 수 있습니다.</p>
+      </div>
+
+      <div id="save-banner" class="hidden rounded-xl bg-light-surface-variant border border-light-primary/30 px-gutter-md py-3 items-center gap-gutter-sm" role="status">
+        <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-primary">변경사항이 저장되었습니다.</span>
+      </div>
+
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant/70 rounded-xl p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-gutter-xs">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">기본 정보</h2>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">상담 화면과 로그인에 사용되는 정보입니다.</p>
+        </header>
+
+        <form onsubmit="handleSaveAccount(event)" class="flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">이름 (닉네임)</span>
+            <input type="text" value="김서연" class="w-full px-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md transition-colors duration-state-change focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">이메일 아이디</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 pointer-events-none">mail</span>
+              <input type="email" value="seoyeon.kim@example.kr" inputmode="email" class="w-full pl-11 pr-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md transition-colors duration-state-change focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+            </div>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">새 비밀번호 (변경 시에만 입력)</span>
+            <input type="password" placeholder="변경할 비밀번호 8자 이상 입력" class="w-full px-gutter-md py-3 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant/60 transition-colors duration-state-change focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 focus:outline-none">
+          </label>
+
+          <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/60">
+            <button type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-lg bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer">
+              <span data-design-text-token="label-lg">변경사항 저장</span>
+            </button>
+          </footer>
+        </form>
+      </section>
+
+      <section class="bg-light-surface-container-lowest border border-light-error/40 rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
+        <header class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-lg text-light-error mt-0.5 shrink-0" aria-hidden="true">warning</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-error">계정 삭제</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">계정을 삭제하면 저장된 학습 상담 내역과 개인 정보가 모두 삭제되며 복구할 수 없습니다.</p>
+          </div>
+        </header>
+        <footer class="flex items-center justify-end pt-gutter-sm border-t border-light-error/20">
+          <button type="button" onclick="openDeleteModal()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-lg bg-light-error text-light-on-error font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-error cursor-pointer">
+            <span data-design-text-token="label-lg">계정 삭제</span>
+          </button>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="delete-dialog" role="alertdialog" aria-labelledby="modal-alert-01-title" aria-describedby="modal-alert-01-body" class="rounded-xl bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant p-gutter-xl max-w-md w-full shadow-lg backdrop:bg-light-on-surface/45">
+    <header class="flex items-center gap-gutter-sm mb-gutter-sm">
+      <span class="material-symbols-outlined text-title-lg text-light-error" aria-hidden="true">warning</span>
+      <h2 id="modal-alert-01-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">정말 계정을 삭제하시겠어요?</h2>
+    </header>
+    <div id="modal-alert-01-body" class="mb-gutter-lg">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">계정을 삭제하면 모든 학습 상담 대화와 회원 정보가 즉시 영구 삭제되며 다시 복구할 수 없습니다.</p>
+    </div>
+    <footer class="flex items-center justify-end gap-gutter-sm">
+      <button type="button" onclick="closeDeleteModal()" class="px-gutter-md py-2.5 rounded-lg bg-light-surface-container-low text-light-on-surface font-label text-label-lg hover:bg-light-surface-container transition-colors duration-state-change cursor-pointer">
+        <span data-design-text-token="label-lg">취소</span>
+      </button>
+      <button type="button" onclick="confirmDeleteAccount(event)" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-lg bg-light-error text-light-on-error font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change cursor-pointer">
+        <span data-design-text-token="label-lg">영구 삭제</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <script data-stitch-original-script="390c397cf71dbffb===../../images/bot_avatar.jpg">
+    function navigateTo(target, e) {
+      if (e) e.preventDefault();
+      var views = ['landing', 'chatbot', 'login', 'signup', 'account'];
+      for (var i = 0; i < views.length; i++) {
+        var el = document.getElementById('view-' + views[i]);
+        if (!el) continue;
+        if (views[i] === target) {
+          el.classList.remove('hidden');
+          el.classList.add('flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+      }
+      window.scrollTo({ top: 0 });
+      if (target === 'chatbot') {
+        var input = document.getElementById('chat-input');
+        if (input) setTimeout(function () { input.focus(); }, 50);
+      }
+      return false;
+    }
+
+    function fillPrompt(text) {
+      var input = document.getElementById('chat-input');
+      if (input) {
+        input.value = text;
+        input.focus();
+      }
+    }
+
+    function handleSend(e) {
+      e.preventDefault();
+      var input = document.getElementById('chat-input');
+      var container = document.getElementById('chat-messages');
+      if (!input || !container) return;
+      var text = input.value.trim();
+      if (!text) return;
+
+      var now = new Date();
+      var timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+
+      var userWrap = document.createElement('div');
+      userWrap.className = 'flex items-start justify-end gap-gutter-sm self-end max-w-xl';
+      userWrap.innerHTML =
+        '<div class="flex flex-col items-end gap-gutter-xs">' +
+          '<div class="flex items-center gap-gutter-sm">' +
+            '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + timeStr + '</span>' +
+            '<span class="font-label text-label-md text-light-on-surface">나</span>' +
+          '</div>' +
+          '<div class="bg-light-primary text-light-on-primary rounded-xl rounded-tr-sm px-gutter-md py-3.5 shadow-sm">' +
+            '<p class="font-body text-body-md text-light-on-primary text-pretty"></p>' +
+          '</div>' +
+        '</div>';
+      userWrap.querySelector('p').textContent = text;
+      container.appendChild(userWrap);
+      input.value = '';
+
+      setTimeout(function () {
+        var botWrap = document.createElement('div');
+        botWrap.className = 'flex items-start gap-gutter-sm max-w-2xl';
+        botWrap.innerHTML =
+          '<img src="https://lh3.googleusercontent.com/aida/ALJJyrBsjN6jLlvzMDSThbgtYSd3Qm3Culx_vC0mWAMMVr6Mxb5-KX8BOK96OsOQ8Jl__ay0xD7jUTE2zJJH5cqcedorMcZB7qLWxLdbWciD5kxjInI4SN0h96vqDNFYrItcNktOrWi23FLWnzgFkjp5Dh1L3mImGYFNao62JG3X6g4o66HWifmVc1AJaeoSJpRE-f6OezFeI4sRHck-2LnzwXI3lDEyWLF_IIchOQ_RFZ1-yg" alt="" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant/60 shrink-0 mt-1">' +
+          '<div class="flex flex-col gap-gutter-xs">' +
+            '<div class="flex items-center gap-gutter-sm">' +
+              '<span class="font-label text-label-md text-light-on-surface">배움터 멘토</span>' +
+              '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + timeStr + '</span>' +
+            '</div>' +
+            '<div class="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl rounded-tl-sm px-gutter-md py-3.5 shadow-sm">' +
+              '<p class="font-body text-body-md text-light-on-surface text-pretty">좋은 질문이에요! 말씀해주신 상황을 바탕으로 오늘 바로 실천할 수 있는 핵심 단계부터 정리해 드릴게요. 이번 주에 확보 가능한 요일별 학습 시간을 알려주시면 더 정확히 맞춰드릴 수 있습니다.</p>' +
+            '</div>' +
+          '</div>';
+        container.appendChild(botWrap);
+        botWrap.scrollIntoView({ behavior: 'smooth', block: 'end' });
+      }, 250);
+    }
+
+    function handleSaveAccount(e) {
+      e.preventDefault();
+      var banner = document.getElementById('save-banner');
+      if (banner) {
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+      }
+    }
+
+    function openDeleteModal() {
+      var dlg = document.getElementById('delete-dialog');
+      if (dlg && typeof dlg.showModal === 'function') {
+        dlg.showModal();
+      }
+    }
+
+    function closeDeleteModal() {
+      var dlg = document.getElementById('delete-dialog');
+      if (dlg && typeof dlg.close === 'function') {
+        dlg.close();
+      }
+    }
+
+    function confirmDeleteAccount(e) {
+      closeDeleteModal();
+      return navigateTo('landing', e);
+    }
+  </script>
+
+
+</body></html>

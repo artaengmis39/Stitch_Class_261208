@@ -1,0 +1,6 @@
+{
+  "name": "배움터 톡",
+  "description": "학생·대학생·직장인을 위한 1:1 맞춤형 학습 상담 챗봇 웹 서비스",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
