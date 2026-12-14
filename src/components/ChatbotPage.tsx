@@ -1,5 +1,5 @@
 import { type FormEvent, useEffect, useRef, useState } from 'react';
-import { fetchChatHistory, resetChatHistory, sendChatMessage } from '../lib/api';
+import { sendChatQuestion } from '../lib/api';
 import {
   loadFirestoreMessages,
   resetFirestoreMessages,
@@ -28,6 +28,9 @@ const QUICK_PROMPTS = [
   },
 ];
 
+const INITIAL_WELCOME_TEXT =
+  '현재 준비 중인 시험이나 학습 목표, 그리고 하루에 확보할 수 있는 공부 시간을 알려주세요. 상황에 맞춘 현실적인 학습 계획을 함께 세워드릴게요.';
+
 interface ChatbotPageProps {
   authReady: boolean;
   user: UserProfile | null;
@@ -38,6 +41,17 @@ interface ChatbotPageProps {
 function getNowHHMM(): string {
   const now = new Date();
   return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+}
+
+function createInitialGuestMessages(): ChatMessage[] {
+  return [
+    {
+      id: 'msg-welcome',
+      role: 'assistant',
+      content: INITIAL_WELCOME_TEXT,
+      timestamp: getNowHHMM(),
+    },
+  ];
 }
 
 export function ChatbotPage({ authReady, user, onNavigate, onLogout }: ChatbotPageProps) {
@@ -59,8 +73,13 @@ export function ChatbotPage({ authReady, user, onNavigate, onLogout }: ChatbotPa
     setLoadingHistory(true);
     setError(null);
 
-    const loadPromise = uid ? loadFirestoreMessages(uid) : fetchChatHistory();
-    loadPromise
+    if (!uid) {
+      setMessages(createInitialGuestMessages());
+      setLoadingHistory(false);
+      return;
+    }
+
+    loadFirestoreMessages(uid)
       .then((loaded) => {
         if (active) setMessages(loaded);
       })
@@ -91,8 +110,12 @@ export function ChatbotPage({ authReady, user, onNavigate, onLogout }: ChatbotPa
 
   const handleReset = async () => {
     setError(null);
+    if (!uid) {
+      setMessages(createInitialGuestMessages());
+      return;
+    }
     try {
-      const fresh = uid ? await resetFirestoreMessages(uid) : await resetChatHistory();
+      const fresh = await resetFirestoreMessages(uid);
       setMessages(fresh);
     } catch (err) {
       setError(err instanceof Error ? err.message : '대화 초기화에 실패했습니다.');
@@ -106,50 +129,42 @@ export function ChatbotPage({ authReady, user, onNavigate, onLogout }: ChatbotPa
 
     setError(null);
     const userTime = getNowHHMM();
-    const optimisticUserMsg: ChatMessage = {
-      id: `temp-${Date.now()}`,
+    const userMsg: ChatMessage = {
+      id: `user-${Date.now()}`,
       role: 'user',
       content: text,
       timestamp: userTime,
     };
 
-    const previousHistory = messages.map((m) => ({ role: m.role, content: m.content }));
-    setMessages((prev) => [...prev, optimisticUserMsg]);
+    setMessages((prev) => [...prev, userMsg]);
     setInputValue('');
     setSending(true);
 
     try {
-      const res = await sendChatMessage({
-        message: text,
-        history: previousHistory,
-        userName: displayName,
-      });
+      const answer = await sendChatQuestion(text);
+      const assistantTime = getNowHHMM();
 
       if (uid) {
-        const saved = await saveFirestoreMessagePair(
-          uid,
-          text,
-          userTime,
-          res.reply,
-          res.assistantMessage.timestamp
-        );
+        const saved = await saveFirestoreMessagePair(uid, text, userTime, answer, assistantTime);
         setMessages((prev) => [
-          ...prev.filter((m) => m.id !== optimisticUserMsg.id),
+          ...prev.filter((m) => m.id !== userMsg.id),
           saved.userMessage,
           saved.assistantMessage,
         ]);
       } else {
-        setMessages((prev) => [
-          ...prev.filter((m) => m.id !== optimisticUserMsg.id),
-          res.userMessage,
-          res.assistantMessage,
-        ]);
+        const assistantMsg: ChatMessage = {
+          id: `assistant-${Date.now()}`,
+          role: 'assistant',
+          content: answer,
+          timestamp: assistantTime,
+        };
+        setMessages((prev) => [...prev, assistantMsg]);
       }
     } catch (err) {
       setError(
         err instanceof Error
           ? err.message
-          : '상담 응답을 받아오는 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.'
+          : '서버와 통신 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.'
       );
     } finally {
       setSending(false);
@@ -274,7 +289,7 @@ export function ChatbotPage({ authReady, user, onNavigate, onLogout }: ChatbotPa
                 </div>
                 <div className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-xl rounded-tl-sm px-gutter-md py-3.5 shadow-sm">
                   <p className="font-body text-body-md text-light-on-surface-variant">
-                    상황에 맞는 학습 조언을 정리하고 있어요...
+                    답변을 생성하고 있어요...
                   </p>
                 </div>
               </div>
