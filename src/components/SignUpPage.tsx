@@ -1,22 +1,29 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import { signInWithGoogle, signUpWithEmail } from '../lib/firebaseAuth';
 import type { UserProfile, ViewName } from '../types';
 import { BrandMark } from './BrandMark';
 import { GoogleMark } from './GoogleMark';
 
 interface SignUpPageProps {
+  externalError?: string | null;
   onNavigate: (view: ViewName) => void;
   onAuthSuccess: (user: UserProfile) => void;
 }
 
-export function SignUpPage({ onNavigate, onAuthSuccess }: SignUpPageProps) {
+export function SignUpPage({ externalError = null, onNavigate, onAuthSuccess }: SignUpPageProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [passwordConfirm, setPasswordConfirm] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(externalError);
   const [submitting, setSubmitting] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+
+  useEffect(() => {
+    if (externalError) {
+      setError(externalError);
+    }
+  }, [externalError]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -55,10 +62,11 @@ export function SignUpPage({ onNavigate, onAuthSuccess }: SignUpPageProps) {
     setGoogleLoading(true);
     try {
       const user = await signInWithGoogle();
-      onAuthSuccess(user);
+      if (user) {
+        onAuthSuccess(user);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Google 계정 가입에 실패했습니다.');
-    } finally {
       setGoogleLoading(false);
     }
   };

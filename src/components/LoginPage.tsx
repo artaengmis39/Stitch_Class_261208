@@ -7,6 +7,7 @@ import { GoogleMark } from './GoogleMark';
 interface LoginPageProps {
   prefillEmail?: string;
   notice?: string | null;
+  externalError?: string | null;
   onNavigate: (view: ViewName) => void;
   onLoginSuccess: (user: UserProfile) => void;
 }
@@ -14,12 +15,13 @@ interface LoginPageProps {
 export function LoginPage({
   prefillEmail = '',
   notice = null,
+  externalError = null,
   onNavigate,
   onLoginSuccess,
 }: LoginPageProps) {
   const [email, setEmail] = useState(prefillEmail);
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(externalError);
   const [submitting, setSubmitting] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
 
@@ -28,6 +30,12 @@ export function LoginPage({
       setEmail(prefillEmail);
     }
   }, [prefillEmail]);
+
+  useEffect(() => {
+    if (externalError) {
+      setError(externalError);
+    }
+  }, [externalError]);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -48,10 +56,11 @@ export function LoginPage({
     setGoogleLoading(true);
     try {
       const user = await signInWithGoogle();
-      onLoginSuccess(user);
+      if (user) {
+        onLoginSuccess(user);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Google 로그인에 실패했습니다.');
-    } finally {
       setGoogleLoading(false);
     }
   };

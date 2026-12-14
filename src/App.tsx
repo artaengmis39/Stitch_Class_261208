@@ -6,7 +6,12 @@ import { LandingPage } from './components/LandingPage';
 import { LoginPage } from './components/LoginPage';
 import { SignUpPage } from './components/SignUpPage';
 import { auth } from './lib/firebase';
-import { ensureUserProfile, signOutFirebase } from './lib/firebaseAuth';
+import {
+  consumePendingRedirectFlag,
+  consumeRedirectAuthResult,
+  ensureUserProfile,
+  signOutFirebase,
+} from './lib/firebaseAuth';
 import type { UserProfile, ViewName } from './types';
 
 function resolveInitialView(): ViewName {
@@ -28,8 +33,31 @@ export default function App() {
   const [view, setView] = useState<ViewName>(resolveInitialView);
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<UserProfile | null>(null);
+  const [authError, setAuthError] = useState<string | null>(null);
+
+  const navigate = (nextView: ViewName) => {
+    setAuthError(null);
+    setView(nextView);
+    window.location.hash = nextView;
+    window.scrollTo({ top: 0 });
+  };
 
   useEffect(() => {
+    let active = true;
+
+    consumeRedirectAuthResult()
+      .then((redirectUser) => {
+        if (!active || !redirectUser) return;
+        setUser(redirectUser);
+        setAuthReady(true);
+        setView('chatbot');
+        window.location.hash = 'chatbot';
+      })
+      .catch((err) => {
+        if (!active) return;
+        setAuthError(err instanceof Error ? err.message : 'Google 로그인에 실패했습니다.');
+      });
+
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       if (!firebaseUser) {
         setUser(null);
@@ -37,11 +65,18 @@ export default function App() {
         return;
       }
 
+      const fromRedirect = consumePendingRedirectFlag();
       try {
         const profile = await ensureUserProfile(firebaseUser);
+        if (!active) return;
         setUser(profile);
+        if (fromRedirect) {
+          setView('chatbot');
+          window.location.hash = 'chatbot';
+        }
       } catch (err) {
         console.error('Failed to hydrate user profile:', err);
+        if (!active) return;
         setUser({
           id: firebaseUser.uid,
           name: firebaseUser.displayName || '학습자',
@@ -51,11 +86,14 @@ export default function App() {
             : 'password',
         });
       } finally {
-        setAuthReady(true);
+        if (active) setAuthReady(true);
       }
     });
 
-    return unsubscribe;
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
@@ -66,13 +104,8 @@ export default function App() {
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const navigate = (nextView: ViewName) => {
-    setView(nextView);
-    window.location.hash = nextView;
-    window.scrollTo({ top: 0 });
-  };
-
   const handleAuthSuccess = (authenticatedUser: UserProfile) => {
+    setAuthError(null);
     setUser(authenticatedUser);
     setAuthReady(true);
     navigate('chatbot');
@@ -90,11 +123,23 @@ export default function App() {
   };
 
   if (view === 'login') {
-    return <LoginPage onNavigate={navigate} onLoginSuccess={handleAuthSuccess} />;
+    return (
+      <LoginPage
+        externalError={authError}
+        onNavigate={navigate}
+        onLoginSuccess={handleAuthSuccess}
+      />
+    );
   }
 
   if (view === 'signup') {
-    return <SignUpPage onNavigate={navigate} onAuthSuccess={handleAuthSuccess} />;
+    return (
+      <SignUpPage
+        externalError={authError}
+        onNavigate={navigate}
+        onAuthSuccess={handleAuthSuccess}
+      />
+    );
   }
 
   if (view === 'chatbot') {

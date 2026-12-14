@@ -2,8 +2,10 @@ import { FirebaseError } from 'firebase/app';
 import {
   createUserWithEmailAndPassword,
   deleteUser,
+  getRedirectResult,
   signInWithEmailAndPassword,
   signInWithPopup,
+  signInWithRedirect,
   signOut,
   updateEmail,
   updatePassword,
@@ -26,6 +28,8 @@ import {
 } from 'firebase/firestore';
 import type { ChatMessage, UserProfile } from '../types';
 import { auth, db, googleProvider, handleFirestoreError, OperationType } from './firebase';
+
+const REDIRECT_PENDING_KEY = 'bt_google_redirect_pending';
 
 const STARTER_WELCOME_CONTENT =
   '현재 준비 중인 시험이나 학습 목표, 그리고 하루에 확보할 수 있는 공부 시간을 알려주세요. 상황에 맞춘 현실적인 학습 계획을 함께 세워드릴게요.';
@@ -78,7 +82,11 @@ export function mapFirebaseAuthError(error: unknown): string {
       case 'auth/popup-closed-by-user':
         return 'Google 로그인 창이 닫혔습니다. 다시 시도해 주세요.';
       case 'auth/popup-blocked':
-        return '브라우저에서 팝업이 차단되었습니다. 팝업 허용 후 다시 시도해 주세요.';
+        return '브라우저에서 팝업이 차단되어 리다이렉트 로그인으로 전환합니다.';
+      case 'auth/unauthorized-domain': {
+        const host = typeof window !== 'undefined' ? window.location.hostname : '';
+        return `현재 도메인(${host})이 Firebase 승인된 도메인에 등록되어 있지 않습니다. Firebase Console > Authentication > Settings > 승인된 도메인에 추가해 주세요.`;
+      }
       case 'auth/operation-not-allowed':
         return 'Firebase 콘솔에서 이메일/비밀번호 로그인이 아직 활성화되지 않았습니다. Google 계정 로그인을 이용하거나 콘솔에서 이메일 로그인을 켜주세요.';
       case 'auth/requires-recent-login':
@@ -88,6 +96,30 @@ export function mapFirebaseAuthError(error: unknown): string {
     }
   }
   return error instanceof Error ? error.message : '인증 처리 중 오류가 발생했습니다.';
+}
+
+export function consumePendingRedirectFlag(): boolean {
+  try {
+    const flag = sessionStorage.getItem(REDIRECT_PENDING_KEY) === '1';
+    sessionStorage.removeItem(REDIRECT_PENDING_KEY);
+    return flag;
+  } catch {
+    return false;
+  }
+}
+
+export async function consumeRedirectAuthResult(): Promise<UserProfile | null> {
+  try {
+    const result = await getRedirectResult(auth);
+    if (!result?.user) {
+      return null;
+    }
+    consumePendingRedirectFlag();
+    return await ensureUserProfile(result.user);
+  } catch (error) {
+    consumePendingRedirectFlag();
+    throw new Error(mapFirebaseAuthError(error));
+  }
 }
 
 const inFlightProfilePromises = new Map<string, Promise<UserProfile>>();
@@ -176,11 +208,25 @@ async function ensureUserProfileInternal(
   };
 }
 
-export async function signInWithGoogle(): Promise<UserProfile> {
+export async function signInWithGoogle(): Promise<UserProfile | null> {
   try {
     const credential = await signInWithPopup(auth, googleProvider);
     return await ensureUserProfile(credential.user);
   } catch (error) {
+    if (
+      error instanceof FirebaseError &&
+      (error.code === 'auth/popup-blocked' ||
+        error.code === 'auth/operation-not-supported-in-this-environment' ||
+        error.code === 'auth/cancelled-popup-request')
+    ) {
+      try {
+        sessionStorage.setItem(REDIRECT_PENDING_KEY, '1');
+      } catch {
+        // Ignore sessionStorage errors
+      }
+      await signInWithRedirect(auth, googleProvider);
+      return null;
+    }
     throw new Error(mapFirebaseAuthError(error));
   }
 }
