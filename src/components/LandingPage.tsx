@@ -2,8 +2,7 @@ import type { UserProfile, ViewName } from '../types';
 import { BrandMark } from './BrandMark';
 import { ResilientImage } from './ResilientImage';
 
-export const HERO_ILLUSTRATION_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBjHfG88E1y5M40fylSEoNJcNElLHMZoloskglaAPZdmjb-Y5bc1vrFJTuNpusqNXSSEY2MHxGNh9jSxM0MR6vk7yrEgTHkrCSoFznDK56bzr_kz_zGerWTSxnT52YV2W9DZJDIhwTw99entU_Ssyb-ohq_CVPT5t5ek8IkcA9edrVXloXLZL8IZqs67ebw4FVrVJctyYOl3JYqdbLACuEWUmMOLZ4RyVrHrAaIkjQlVDjE9mgt6NjIDg';
+export const HERO_ILLUSTRATION_URL = '/src/assets/images/taeyeon_studying_desk_1797219413992.jpg';
 
 interface LandingPageProps {
   user: UserProfile | null;
@@ -113,7 +112,7 @@ export function LandingPage({ user, onNavigate }: LandingPageProps) {
               <div className="bg-light-surface-container-lowest border border-light-outline-variant/60 rounded-2xl p-gutter-md shadow-sm">
                 <ResilientImage
                   src={HERO_ILLUSTRATION_URL}
-                  alt="따뜻한 햇살 아래 노트와 머그컵이 놓인 학습 책상 일러스트"
+                  alt="따뜻한 햇살이 드는 창가 책상에서 노트에 필기하며 공부하는 모습"
                   className="w-full h-auto aspect-[4/3] object-cover rounded-xl"
                   fallbackVariant="hero"
                 />
